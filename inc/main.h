@@ -1,5 +1,6 @@
 #include "../inc/window.h"
 #include <X11/Xlib.h>
+#include <X11/keysym.h>
 #include <stdbool.h>
 #include <stdio.h>
 #define MAX_LINES 50
@@ -23,6 +24,6 @@ void drawString(struct DisplayWindowContext displayWindowContext, char *buffer);
 void drawLines(struct DisplayWindowContext displayWindowContext,
                struct WindowProperties properties,
                char lines[][MAX_CHARS_PER_LINE]);
-int isEscape(XEvent event);
+bool isEscape(XKeyEvent *event);
 bool isSafeIncrementLines(int linesIndex);
 bool isSafeIncrementChars(int charInLineIndex);

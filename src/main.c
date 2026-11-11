@@ -1,5 +1,7 @@
 #include "../inc/main.h"
 #include <X11/X.h>
+#include <X11/Xlib.h>
+#include <X11/keysym.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,7 +28,7 @@ int main(int argc, char *argv[]) {
     char buffer[MAX_CHARS_PER_LINE] = "";
 
     while (True) {
-        XNextEvent(displayWindowContext.display, &event);
+        XNextEvent(displayWindowContext.display, event);
 
         if (event.type != KeyPress)
             continue;
@@ -234,8 +236,4 @@ char *returnCommandOutput(FILE *output, char *outputBuffer) {
     return outputBuffer;
 }
 
-int isEscape(XEvent event) {
-    if (event.xkey.keycode == 0x09)
-        return 1;
-    return 0;
-}
+bool isEscape(XKeyEvent *event) { return XLookupKeysym(event, 0) == XK_ESCAPE; }
