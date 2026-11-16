@@ -225,17 +225,4 @@ char *removeLastCharacter(char *text) {
     return newText;
 }
 
-char *returnCommandOutput(FILE *output, char *outputBuffer) {
-    char path[1035];
-
-    strcpy(outputBuffer, "");
-
-    while (fgets(path, sizeof(path), output) != NULL) {
-        strcat(outputBuffer, path);
-    }
-
-    pclose(output);
-    return outputBuffer;
-}
-
 bool isEscape(XKeyEvent *event) { return XLookupKeysym(event, 0) == XK_ESCAPE; }
