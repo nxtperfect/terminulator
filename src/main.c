@@ -222,4 +222,4 @@ char *removeLastCharacter(char *text) {
     return newText;
 }
 
-bool isEscape(XKeyEvent *event) { return XLookupKeysym(event, 0) == XK_ESCAPE; }
+bool isEscape(XKeyEvent *event) { return XLookupKeysym(event, 0) == XK_Escape; }

@@ -21,4 +21,11 @@ file(GLOB_RECURSE SRC_FILES src/*.c)
 file(GLOB_RECURSE HEADER_FILES inc/*.h)
 add_executable(terminulator ${SRC_FILES} ${HEADER_FILES})
 
+target_compile_options(terminulator PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Werror
+    )
+
 target_link_libraries(terminulator ${X11_LIBRARIES})
