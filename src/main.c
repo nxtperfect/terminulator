@@ -42,6 +42,7 @@ int main(int argc, char *argv[]) {
 
         if (keysymString == NULL) {
             printf("Failed changing keysym to string.\n");
+            continue;
         }
 
         /* printf("Key pressed here: %s\n", keysymString); */
@@ -208,7 +209,6 @@ void drawString(struct DisplayWindowContext displayWindowContext,
                     displayWindowContext.gc, 10, 10, buffer, strlen(buffer));
     if (draw != 0) {
         printf("Error printing to window.\n");
-        XCloseDisplay(displayWindowContext.display);
         return;
     }
 }
