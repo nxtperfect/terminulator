@@ -28,12 +28,14 @@ int main(int argc, char *argv[]) {
     char buffer[MAX_CHARS_PER_LINE] = "";
 
     while (True) {
-        XNextEvent(displayWindowContext.display, event);
+        XNextEvent(displayWindowContext.display, &event);
 
         if (event.type != KeyPress)
             continue;
 
-        if (isEscape(event))
+        XKeyEvent keyEvent = event.xkey;
+
+        if (isEscape(&keyEvent))
             break;
 
         const char *keysymString = getKeysymToString(&event.xkey);
