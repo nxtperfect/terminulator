@@ -6,9 +6,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-char lineBuffers[MAX_LINES][MAX_CHARS_PER_LINE];
-int indexOfLine = 0;
-
 int main(int argc, char *argv[]) {
     struct DisplayWindowContext displayWindowContext;
     displayWindowContext.display = getDisplay();
