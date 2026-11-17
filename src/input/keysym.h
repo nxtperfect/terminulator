@@ -1,3 +1,6 @@
+#include <X11/Xlib.h>
+#include <stdbool.h>
+
 typedef struct {
     const char *keysym;
     const char *value;
@@ -11,3 +14,5 @@ static const KeyMap keyMappings[] = {
 };
 
 const char *parseSpecialKeysyms(const char *keysym);
+
+bool isEscape(XKeyEvent *event);

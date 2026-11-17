@@ -1,4 +1,4 @@
-#include "../../inc/window.h"
+#include "window.h"
 #include <X11/Xlib.h>
 #include <stdio.h>
 
@@ -42,4 +42,57 @@ Window createWindow(Display *display) {
     XSelectInput(display, window, KeyPressMask);
 
     return window;
+}
+
+int displayLoop(struct DisplayWindowContext displayWindowContext, XEvent event,
+                char buffer[]) {
+
+    while (True) {
+        XNextEvent(displayWindowContext.display, &event);
+
+        if (event.type != KeyPress)
+            continue;
+
+        XKeyEvent keyEvent = event.xkey;
+
+        if (isEscape(&keyEvent))
+            break;
+
+        const char *keysymString = getKeysymToString(&event.xkey);
+
+        if (keysymString == NULL) {
+            printf("Failed changing keysym to string.\n");
+            continue;
+        }
+
+        /* printf("Key pressed here: %s\n", keysymString); */
+
+        const char *parsedKeysym = parseSpecialKeysyms(keysymString);
+
+        // BackSpace
+        if (!strcmp(parsedKeysym, "")) {
+            removeLastCharacter(buffer);
+            drawString(displayWindowContext, buffer);
+            continue;
+        }
+
+        // Enter
+        if (!strcmp(parsedKeysym, "\n")) {
+            printCommandOutput(displayWindowContext, properties, buffer);
+            strcpy(buffer, "");
+            continue;
+        }
+
+        strcat(buffer, parsedKeysym);
+        XClearWindow(displayWindowContext.display, displayWindowContext.window);
+        int draw = XDrawString(
+            displayWindowContext.display, displayWindowContext.window,
+            displayWindowContext.gc, 10, 10, buffer, strlen(buffer));
+
+        if (draw != 0) {
+            printf("Error printing to window.\n");
+            XCloseDisplay(displayWindowContext.display);
+            return 1;
+        }
+    }
 }

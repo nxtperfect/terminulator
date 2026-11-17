@@ -24,54 +24,7 @@ int main(int argc, char *argv[]) {
 
     char buffer[MAX_CHARS_PER_LINE] = "";
 
-    while (True) {
-        XNextEvent(displayWindowContext.display, &event);
-
-        if (event.type != KeyPress)
-            continue;
-
-        XKeyEvent keyEvent = event.xkey;
-
-        if (isEscape(&keyEvent))
-            break;
-
-        const char *keysymString = getKeysymToString(&event.xkey);
-
-        if (keysymString == NULL) {
-            printf("Failed changing keysym to string.\n");
-            continue;
-        }
-
-        /* printf("Key pressed here: %s\n", keysymString); */
-
-        const char *parsedKeysym = parseSpecialKeysyms(keysymString);
-
-        // BackSpace
-        if (!strcmp(parsedKeysym, "")) {
-            removeLastCharacter(buffer);
-            drawString(displayWindowContext, buffer);
-            continue;
-        }
-
-        // Enter
-        if (!strcmp(parsedKeysym, "\n")) {
-            printCommandOutput(displayWindowContext, properties, buffer);
-            strcpy(buffer, "");
-            continue;
-        }
-
-        strcat(buffer, parsedKeysym);
-        XClearWindow(displayWindowContext.display, displayWindowContext.window);
-        int draw = XDrawString(
-            displayWindowContext.display, displayWindowContext.window,
-            displayWindowContext.gc, 10, 10, buffer, strlen(buffer));
-
-        if (draw != 0) {
-            printf("Error printing to window.\n");
-            XCloseDisplay(displayWindowContext.display);
-            return 1;
-        }
-    }
+    displayLoop(displayWindowContext, event, buffer);
 
     XCloseDisplay(displayWindowContext.display);
     return 0;
@@ -221,5 +174,3 @@ char *removeLastCharacter(char *text) {
     newText[stringEndIndex - 1] = '\0';
     return newText;
 }
-
-bool isEscape(XKeyEvent *event) { return XLookupKeysym(event, 0) == XK_Escape; }

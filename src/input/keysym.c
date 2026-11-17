@@ -1,4 +1,6 @@
 #include "keysym.h"
+#include <X11/keysym.h>
+#include <stdbool.h>
 #include <string.h>
 
 const char *parseSpecialKeysyms(const char *keysym) {
@@ -12,3 +14,5 @@ const char *parseSpecialKeysyms(const char *keysym) {
     }
     return keysym;
 }
+
+bool isEscape(XKeyEvent *event) { return XLookupKeysym(event, 0) == XK_Escape; }
