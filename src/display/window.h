@@ -27,7 +27,7 @@ struct WindowProperties createDefaultWindowProperties();
 Display *getDisplay();
 Window createWindow(Display *display);
 
-int displayLoop();
+int displayLoop(void);
 
 const char *parseSpecialKeysyms(const char *keysym);
 char *getKeysymToString(XKeyEvent *xkey);

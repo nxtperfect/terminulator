@@ -4,7 +4,7 @@
 #include <X11/keysym.h>
 #include <stdbool.h>
 
-int main() {
+int main(void) {
     displayLoop();
 
     return 0;

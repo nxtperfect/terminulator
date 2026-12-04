@@ -47,7 +47,7 @@ Window createWindow(Display *display) {
     return window;
 }
 
-int displayLoop() {
+int displayLoop(void) {
     struct DisplayWindowContext displayWindowContext;
     displayWindowContext.display = getDisplay();
     if (displayWindowContext.display == NULL) {
