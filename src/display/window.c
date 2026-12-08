@@ -138,41 +138,6 @@ void printCommandOutput(struct DisplayWindowContext displayWindowContext,
     free(outputBuffer);
 }
 
-char *runCommand(char *command) {
-    FILE *commandStream = popen(command, "r");
-
-    if (commandStream == NULL) {
-        printf("Failed to open command stream\n");
-        exit(1);
-    }
-
-    char path[1035] = "";
-    /* printf("Created path\n"); */
-
-    char *outputBuffer = (char *)malloc((100 + 1) * sizeof(char));
-    /* printf("Created output buffer\n"); */
-
-    if (outputBuffer == NULL) {
-        printf("Failed to create output buffer\n");
-        exit(1);
-    }
-
-    strcpy(outputBuffer, "");
-    /* printf("Cleared output buffer\n"); */
-
-    int pathSize = sizeof(path);
-    while (fgets(path, pathSize, commandStream) != NULL) {
-        printf("%s", path);
-        strcat(outputBuffer, path);
-    }
-
-    /* printf("Output Buffer of Command: %s\n", outputBuffer); */
-    if (pclose(commandStream) != 0) {
-        printf("Failed to close command stream\n");
-    }
-    return outputBuffer;
-}
-
 void splitIntoArrayOfLines(char *outputBuffer,
                            char lines[][MAX_CHARS_PER_LINE]) {
     int linesIndex = 0;
