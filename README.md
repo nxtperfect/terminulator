@@ -7,7 +7,7 @@ minimalistic terminal emulator written in pure C
 - Print output of command
 
 # Usage
-Build the program using `build.sh` script, which automatically runs it after compiling.
+`make run`
 - Exit the program on Escape
 - Confirm command output on Enter
 - type in the command like `hostname` and get an output
