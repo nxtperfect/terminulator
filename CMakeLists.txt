@@ -57,12 +57,20 @@ include(CTest)
 
 if(BUILD_TESTING)
     file(GLOB_RECURSE TEST_FILES tests/*.c)
+    file(GLOB_RECURSE SRC_FILES src/*.c)
 
-    add_executable(terminulator_tests ${TEST_FILES})
+    set(LIB_FILES ${SRC_FILES})
+    list(FILTER LIB_FILES EXCLUDE REGEX ".*/main\\.c$")
+
+    add_executable(terminulator_tests
+      ${TEST_FILES}
+      ${LIB_FILES}
+    )
 
     target_link_libraries(terminulator_tests
         PRIVATE
         cmocka-static
+        ${X11_LIBRARIES}
     )
 
     target_compile_options(terminulator_tests PRIVATE
