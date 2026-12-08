@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.11)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 project(terminulator VERSION 0.1)
@@ -19,7 +19,7 @@ include_directories(${X11_INCLUDE_DIR})
 link_directories(${X11_LIBRARIES})
 
 file(GLOB_RECURSE SRC_FILES src/*.c)
-file(GLOB_RECURSE HEADER_FILES inc/*.h)
+file(GLOB_RECURSE HEADER_FILES src/*.h)
 add_executable(terminulator ${SRC_FILES} ${HEADER_FILES})
 
 target_compile_options(terminulator PRIVATE
@@ -32,23 +32,50 @@ target_compile_options(terminulator PRIVATE
 target_link_libraries(terminulator ${X11_LIBRARIES})
 
 include(FetchContent)
+
+# Declare our target. We want the lastest stable version, not the master.
+# Also specify GIT_SHALLOW to avoid cloning branch we don't care about
 FetchContent_Declare(
-googletest
-URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+  cmocka
+  GIT_REPOSITORY https://git.cryptomilk.org/projects/cmocka.git
+  GIT_TAG        cmocka-1.1.5
+  GIT_SHALLOW    1
 )
 
-FetchContent_MakeAvailable(googletest)
+# We want to link to cmocka-static, so we need to set this option before calling the FetchContent_MakeAvailable
+# We also don't care about example and tests
+set(WITH_STATIC_LIB ON CACHE BOOL "CMocka: Build with a static library" FORCE)
+set(WITH_CMOCKERY_SUPPORT OFF CACHE BOOL "CMocka: Install a cmockery header" FORCE)
+set(WITH_EXAMPLES OFF CACHE BOOL "CMocka: Build examples" FORCE)
+set(UNIT_TESTING OFF CACHE BOOL "CMocka: Build with unit testing" FORCE)
+set(PICKY_DEVELOPER OFF CACHE BOOL "CMocka: Build with picky developer flags" FORCE)
 
-enable_testing()
+# Download cmocka, and execute its cmakelists.txt
+FetchContent_MakeAvailable(cmocka)
 
-add_executable(
-  main_test
-  tests/main_test.cpp
-)
-target_link_libraries(
-  main_test
-  GTest::gtest_main
-)
+include(CTest)
 
-include(GoogleTest)
-gtest_discover_tests(main_test)
+if(BUILD_TESTING)
+    file(GLOB_RECURSE TEST_FILES tests/*.c)
+
+    add_executable(terminulator_tests ${TEST_FILES})
+
+    target_link_libraries(terminulator_tests
+        PRIVATE
+        cmocka-static
+    )
+
+    target_compile_options(terminulator_tests PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+        -Werror
+    )
+
+    add_test(
+        NAME terminulator_tests
+        COMMAND terminulator_tests
+    )
+endif()
+
+target_link_libraries(terminulator_tests PRIVATE cmocka-static)
