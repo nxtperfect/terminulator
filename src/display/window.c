@@ -1,5 +1,6 @@
 #include "window.h"
 #include "../input/keysym.h"
+#include "../output/command.h"
 #include <X11/Xlib.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -130,7 +131,7 @@ char *getKeysymToString(XKeyEvent *xkey) {
 void printCommandOutput(struct DisplayWindowContext displayWindowContext,
                         /* struct WindowProperties windowProperties, */
                         char *command) {
-    char *outputBuffer = runCommand(command);
+    char *outputBuffer = run_command_get_output(command);
     char lines[MAX_LINES][MAX_CHARS_PER_LINE] = {0};
     splitIntoArrayOfLines(outputBuffer, lines);
     drawLinesOfText(displayWindowContext, lines);
