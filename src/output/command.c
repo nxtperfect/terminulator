@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *run_command_get_output(char *command) {
+char *runCommandGetOutput(char *command) {
     FILE *fp = popen(command, "r");
 
     if (fp == NULL) {

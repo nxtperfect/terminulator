@@ -131,7 +131,7 @@ char *getKeysymToString(XKeyEvent *xkey) {
 void printCommandOutput(struct DisplayWindowContext displayWindowContext,
                         /* struct WindowProperties windowProperties, */
                         char *command) {
-    char *outputBuffer = run_command_get_output(command);
+    char *outputBuffer = runCommandGetOutput(command);
     char lines[MAX_LINES][MAX_CHARS_PER_LINE] = {0};
     splitIntoArrayOfLines(outputBuffer, lines);
     drawLinesOfText(displayWindowContext, lines);
