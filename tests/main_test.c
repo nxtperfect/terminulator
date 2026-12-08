@@ -4,43 +4,38 @@
 #include <stddef.h>
 
 #include <cmocka.h>
+#include <stdio.h>
 
-// Demonstrate some basic assertions.
 static void test_basic_assertion(void **state) {
     (void)state;
-    // Expect two strings not to be equal.
     assert_string_not_equal("hello", "world");
-    // Expect equality.
+
     assert_int_equal(7 * 6, 42);
 }
 
-// TEST(ShellTest, EchoHelloWorld) {
-//     char buffer[2048];
-//     EXPECT_STREQ("Hello, World!", run_command_get_output(
-//                                       buffer, (char *)"echo 'Hello,
-//                                       World!'"));
-// }
+static void test_basic_ls(void **state) {
+    (void)state;
 
-// TEST(ShellTest, UnexistingCommandError) {
-//     char buffer[2048];
-//     EXPECT_STREQ("", run_command_get_output(
-//                          buffer, (char *)"acommandthatsurelycantexists123"));
-// }
+    assert_string_equal(
+        "bin\nboot\nbtrbk_snapshots\n@cache\ncache\ndev\nefi\netc\ngnu\n@"
+        "home\nhome\nlib\nlib64\n@log\nlog\nmedia\nmnt\nopt\nproc\n@"
+        "root\nroot\nrun\nsbin\nsrv\nsys\ntmp\nusr\nvar\n",
+        run_command_get_output((char *)"ls /"));
+}
 
-// TEST(ShellTest, LsOutput) {
-//     char buffer[2048];
-//     EXPECT_STREQ("", run_command_get_output(buffer, (char *)"ls
-//     /mnt/media"));
-// }
+static void test_fetch(void **state) {
 
-// TEST(ShellTest, SudoPrompt) {
-//     // TODO: How to test that prompt gets asked?
-//     EXPECT_EQ(0, 1);
-// }
+    (void)state;
+
+    assert_string_not_equal("Command failed to execute.",
+                            run_command_get_output((char *)"pfetch"));
+}
 
 int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_basic_assertion),
+        cmocka_unit_test(test_basic_ls),
+        cmocka_unit_test(test_fetch),
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);
